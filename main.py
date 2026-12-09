@@ -50,7 +50,7 @@ def _accord(label, notes):
 def build_recipe():
     total_drops = sum(d for _, d in TOP + HEART + BASE)
     assert total_drops == 20, "drop counts must total 20 for a ~10% dilution"
-    return (
+    recipe = (
         "Madam Moiselle: 10ml perfumer alcohol. "
         + _accord("Top", TOP)
         + " "
@@ -59,6 +59,10 @@ def build_recipe():
         + _accord("Base", BASE)
         + " Macerate 4 wks. Patch-test; never use undiluted."
     )
+    # Every published note must appear verbatim in the recipe.
+    for name, _ in TOP + HEART + BASE:
+        assert name in recipe, "missing note: {}".format(name)
+    return recipe
 
 
 def main():
